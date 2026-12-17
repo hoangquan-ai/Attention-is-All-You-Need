@@ -1,4 +1,4 @@
-# Attention Is All You Need — From Scratch in PyTorch
+# Attention Is All You Need
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)

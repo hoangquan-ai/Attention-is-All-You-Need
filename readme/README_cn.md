@@ -1,4 +1,4 @@
-# Attention Is All You Need — 从零开始的 PyTorch 实现
+# Attention Is All You Need
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-2.x-EE4C2C?logo=pytorch&logoColor=white)
