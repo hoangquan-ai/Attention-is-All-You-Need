@@ -81,7 +81,7 @@ Bản PDF gốc của bài báo nằm tại [`paper/article.pdf`](../paper/artic
 | Chiều tầng ẩn Feed-Forward ($d_{ff}$) | `2048` | Mục 3.3 |
 | Tỷ lệ Dropout ($P_{\text{drop}}$) | `0.1` | Mục 5.4 |
 | Label Smoothing ($\epsilon_{ls}$) | `0.1` | Mục 5.4 |
-| Bộ tối ưu (Optimizer) | Adam ($\beta_1=0.9,\ \beta_2=0.98,\ \epsilon=10^{-9}$) | Mục 5.3 |
+| Bộ tối ưu (Optimizer) | Adam ($\beta_1 = 0.9, \beta_2 = 0.98, \epsilon = 10^{-9}$) | Mục 5.3 |
 | Số bước Warmup | `4000` | Mục 5.3 |
 
 ---

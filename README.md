@@ -81,7 +81,7 @@ The original PDF is included at [`paper/article.pdf`](paper/article.pdf), along 
 | Feed-Forward inner dimension ($d_{ff}$) | `2048` | Section 3.3 |
 | Dropout rate ($P_{\text{drop}}$) | `0.1` | Section 5.4 |
 | Label smoothing ($\epsilon_{ls}$) | `0.1` | Section 5.4 |
-| Optimizer | Adam ($\beta_1=0.9,\ \beta_2=0.98,\ \epsilon=10^{-9}$) | Section 5.3 |
+| Optimizer | Adam ($\beta_1 = 0.9, \beta_2 = 0.98, \epsilon = 10^{-9}$) | Section 5.3 |
 | Warmup steps | `4000` | Section 5.3 |
 
 ---
