@@ -31,7 +31,7 @@
 
 ### Transformer 的核心优势
 - **高度并行化：** 与需要按时间步顺序计算 $O(n)$ 次的 RNN 不同，Self-Attention 仅需 $O(1)$ 次顺序操作即可关联序列中的所有位置。
-- **极短的长距离依赖路径：** 序列中任意两个位置之间的最大路径长度为 $O(1)$，比 RNN ($O(n)$) 和 CNN ($O(\log_k n)$) 更容易学习长距离依赖关系。
+- **极短的长距离依赖路径：** 序列中任意两个位置之间的最大路径长度为 $`O(1)`$，比 RNN ($`O(n)`$) 和 CNN ($`O(\log_k n)`$) 更容易学习长距离依赖关系。
 - **卓越的实验表现：** 在 WMT 2014 英译德任务上取得 **28.4 BLEU**，在 WMT 2014 英译法任务上取得 **41.8 BLEU**，而训练成本仅为此前的 *state-of-the-art* 模型的一小部分。
 
 论文原版 PDF 位于 [`paper/article.pdf`](../paper/article.pdf)，裁剪提取的原版插图位于 [`paper/figures/`](../paper/figures/)。
@@ -74,14 +74,14 @@
 
 | 超参数 | Base 配置 | 论文章节 |
 | :--- | :---: | :--- |
-| Encoder / Decoder 层数 ($N$) | `6` | 第 3.1 节 |
-| 模型隐层维度 ($d_{\text{model}}$) | `512` | 第 3.1 节 |
-| 注意力头数 ($h$) | `8` | 第 3.2.2 节 |
-| 每个头的 Key / Value 维度 ($d_k = d_v$) | `64` | 第 3.2.2 节 |
-| 前馈网络中间层维度 ($d_{ff}$) | `2048` | 第 3.3 节 |
-| Dropout 比率 ($P_{\text{drop}}$) | `0.1` | 第 5.4 节 |
-| 标签平滑 (Label Smoothing, $\epsilon_{ls}$) | `0.1` | 第 5.4 节 |
-| 优化器 (Optimizer) | Adam ($\beta_1 = 0.9, \beta_2 = 0.98, \epsilon = 10^{-9}$) | 第 5.3 节 |
+| Encoder / Decoder 层数 ($`N`$) | `6` | 第 3.1 节 |
+| 模型隐层维度 ($`d_{\text{model}}`$) | `512` | 第 3.1 节 |
+| 注意力头数 ($`h`$) | `8` | 第 3.2.2 节 |
+| 每个头的 Key / Value 维度 ($`d_k = d_v`$) | `64` | 第 3.2.2 节 |
+| 前馈网络中间层维度 ($`d_{ff}`$) | `2048` | 第 3.3 节 |
+| Dropout 比率 ($`P_{\text{drop}}`$) | `0.1` | 第 5.4 节 |
+| 标签平滑 (Label Smoothing, $`\epsilon_{ls}`$) | `0.1` | 第 5.4 节 |
+| 优化器 (Optimizer) | Adam ($`\beta_1 = 0.9, \beta_2 = 0.98, \epsilon = 10^{-9}`$) | 第 5.3 节 |
 | 预热步数（Warmup Steps） | `4000` | 第 5.3 节 |
 
 ---
@@ -100,7 +100,8 @@ Attention-is-All-You-Need/
 │   ├── Lecture_7_Residual_Connection_Dropout_and_Layer_Normalization.ipynb
 │   ├── Lecture_8_Combination_Encoder_Layer_and_Encoder_Stack.ipynb
 │   ├── Lecture_9_Combination_Decoder_Layer_and_Decoder_Stack.ipynb
-│   └── Lecture_10_Transformer_and_Training_via_Paper.ipynb
+│   ├── Lecture_10_Transformer_and_Training_via_Paper.ipynb
+│   └── vietnamese/                                                # 10 节教程的越南语版本
 ├── paper/                                                         # 论文原版 PDF 与提取插图
 │   ├── article.pdf
 │   └── figures/
@@ -186,7 +187,7 @@ pip install -r requirements.txt
 ```bash
 python src/train_demo.py
 ```
-该脚本将使用 Adam ($\beta_1 = 0.9, \beta_2 = 0.98, \epsilon = 10^{-9}$)、Noam Warmup 学习率调度和 Label Smoothing ($\epsilon_{ls} = 0.1$) 在 **Copy Task** 上训练一个小型 Transformer，并通过 `greedy_decode` 验证预测结果。
+该脚本将使用 Adam ($`\beta_1 = 0.9, \beta_2 = 0.98, \epsilon = 10^{-9}`$)、Noam Warmup 学习率调度和 Label Smoothing ($`\epsilon_{ls} = 0.1`$) 在 **Copy Task** 上训练一个小型 Transformer，并通过 `greedy_decode` 验证预测结果。
 
 ### 4. 学习交互式 Notebook
 使用 Jupyter 或 VS Code 打开 [`notebook/`](../notebook/) 目录下的教程（按顺序从 `Lecture_1_Embedding_and_Scaling.ipynb` 学习至 `Lecture_10_Transformer_and_Training_via_Paper.ipynb`）。

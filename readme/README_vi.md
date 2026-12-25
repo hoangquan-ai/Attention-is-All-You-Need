@@ -31,7 +31,7 @@ Bài báo **"Attention Is All You Need"** (Ashish Vaswani, Noam Shazeer, Niki Pa
 
 ### Những đột phá cốt lõi của Transformer
 - **Song song hóa vượt trội:** Khác với RNN phải xử lý tuần tự từng từ trong $O(n)$ bước, Self-Attention liên kết tất cả các vị trí chỉ trong $O(1)$ phép toán tuần tự.
-- **Đường truyền phụ thuộc xa ngắn nhất:** Độ dài đường đi tối đa (*maximum path length*) giữa hai vị trí bất kỳ trong câu là $O(1)$, giúp học các mối quan hệ xa dễ dàng hơn nhiều so với RNN ($O(n)$) và CNN ($O(\log_k n)$).
+- **Đường truyền phụ thuộc xa ngắn nhất:** Độ dài đường đi tối đa (*maximum path length*) giữa hai vị trí bất kỳ trong câu là $`O(1)`$, giúp học các mối quan hệ xa dễ dàng hơn nhiều so với RNN ($`O(n)`$) và CNN ($`O(\log_k n)`$).
 - **Hiệu năng vượt trội với chi phí thấp:** Đạt **28.4 BLEU** trên tập WMT 2014 Anh–Đức và **41.8 BLEU** trên tập WMT 2014 Anh–Pháp với chi phí huấn luyện chỉ bằng một phần nhỏ các mô hình *state-of-the-art* trước đó.
 
 Bản PDF gốc của bài báo nằm tại [`paper/article.pdf`](../paper/article.pdf), cùng các hình vẽ trích xuất nguyên gốc trong [`paper/figures/`](../paper/figures/).
@@ -74,14 +74,14 @@ Bản PDF gốc của bài báo nằm tại [`paper/article.pdf`](../paper/artic
 
 | Siêu tham số | Giá trị Base | Tham chiếu trong Paper |
 | :--- | :---: | :--- |
-| Số tầng Encoder / Decoder ($N$) | `6` | Mục 3.1 |
-| Chiều vector biểu diễn ($d_{\text{model}}$) | `512` | Mục 3.1 |
-| Số Attention Heads ($h$) | `8` | Mục 3.2.2 |
-| Chiều mỗi head ($d_k = d_v$) | `64` | Mục 3.2.2 |
-| Chiều tầng ẩn Feed-Forward ($d_{ff}$) | `2048` | Mục 3.3 |
-| Tỷ lệ Dropout ($P_{\text{drop}}$) | `0.1` | Mục 5.4 |
-| Label Smoothing ($\epsilon_{ls}$) | `0.1` | Mục 5.4 |
-| Bộ tối ưu (Optimizer) | Adam ($\beta_1 = 0.9, \beta_2 = 0.98, \epsilon = 10^{-9}$) | Mục 5.3 |
+| Số tầng Encoder / Decoder ($`N`$) | `6` | Mục 3.1 |
+| Chiều vector biểu diễn ($`d_{\text{model}}`$) | `512` | Mục 3.1 |
+| Số Attention Heads ($`h`$) | `8` | Mục 3.2.2 |
+| Chiều mỗi head ($`d_k = d_v`$) | `64` | Mục 3.2.2 |
+| Chiều tầng ẩn Feed-Forward ($`d_{ff}`$) | `2048` | Mục 3.3 |
+| Tỷ lệ Dropout ($`P_{\text{drop}}`$) | `0.1` | Mục 5.4 |
+| Label Smoothing ($`\epsilon_{ls}`$) | `0.1` | Mục 5.4 |
+| Bộ tối ưu (Optimizer) | Adam ($`\beta_1 = 0.9, \beta_2 = 0.98, \epsilon = 10^{-9}`$) | Mục 5.3 |
 | Số bước Warmup | `4000` | Mục 5.3 |
 
 ---
@@ -100,7 +100,8 @@ Attention-is-All-You-Need/
 │   ├── Lecture_7_Residual_Connection_Dropout_and_Layer_Normalization.ipynb
 │   ├── Lecture_8_Combination_Encoder_Layer_and_Encoder_Stack.ipynb
 │   ├── Lecture_9_Combination_Decoder_Layer_and_Decoder_Stack.ipynb
-│   └── Lecture_10_Transformer_and_Training_via_Paper.ipynb
+│   ├── Lecture_10_Transformer_and_Training_via_Paper.ipynb
+│   └── vietnamese/                                                # Phiên bản tiếng Việt của 10 bài giảng
 ├── paper/                                                         # File PDF gốc và các hình vẽ trích xuất
 │   ├── article.pdf
 │   └── figures/
@@ -132,16 +133,16 @@ Mỗi notebook được xây dựng theo quy trình sư phạm từ dưới lên
 
 | STT | Notebook | Nội dung chính | Mục trong Paper | Module tương ứng |
 | :-: | :--- | :--- | :---: | :--- |
-| 1 | [Lecture 1](../notebook/Lecture_1_Embedding_and_Scaling.ipynb) | Token Embedding & nhân tỷ lệ $\sqrt{d_{\text{model}}}$ | Mục 3.4 | `src/embeddings.py` |
-| 2 | [Lecture 2](../notebook/Lecture_2_Positional_Encoding.ipynb) | Mã hóa vị trí Sin/Cos & Dropout | Mục 3.5, 5.4 | `src/embeddings.py` |
-| 3 | [Lecture 3](../notebook/Lecture_3_Scaled_Dot-Product_Attention.ipynb) | Scaled Dot-Product Attention | Mục 3.2, 3.2.1 | `src/attention.py` |
-| 4 | [Lecture 4](../notebook/Lecture_4_Masking_in_Attention.ipynb) | Padding Mask & Causal (Look-ahead) Mask | Mục 3.1, 3.2.3 | `src/attention.py` |
-| 5 | [Lecture 5](../notebook/Lecture_5_Multi-Head_Attention.ipynb) | Multi-Head Attention (`split_heads`, `combine_heads`) | Mục 3.2.2 | `src/attention.py` |
-| 6 | [Lecture 6](../notebook/Lecture_6_Position-wise_Feed-Forward_Network.ipynb) | Position-wise Feed-Forward Network | Mục 3.3 | `src/layers.py` |
-| 7 | [Lecture 7](../notebook/Lecture_7_Residual_Connection_Dropout_and_Layer_Normalization.ipynb) | Residual Connection, Dropout & Layer Normalization (`Add & Norm`) | Mục 3.1, 5.4 | `src/layers.py` |
-| 8 | [Lecture 8](../notebook/Lecture_8_Combination_Encoder_Layer_and_Encoder_Stack.ipynb) | Lắp ráp `EncoderLayer` & `Encoder` Stack ($N=6$) | Mục 3.1 | `src/layers.py`, `src/transformer.py` |
-| 9 | [Lecture 9](../notebook/Lecture_9_Combination_Decoder_Layer_and_Decoder_Stack.ipynb) | Lắp ráp `DecoderLayer`, Cross-Attention & `Decoder` Stack ($N=6$) | Mục 3.1, 3.2.3 | `src/layers.py`, `src/transformer.py` |
-| 10 | [Lecture 10](../notebook/Lecture_10_Transformer_and_Training_via_Paper.ipynb) | Ghép toàn bộ `Transformer`, Weight Sharing, Warmup LR, Label Smoothing & Demo | Mục 3.4, 5.3, 5.4 | `src/transformer.py`, `src/train_demo.py` |
+| 1 | [Lecture 1](../notebook/vietnamese/Lecture_1_Embedding_and_Scaling_vi.ipynb) | Token Embedding & nhân tỷ lệ $\sqrt{d_{\text{model}}}$ | Mục 3.4 | `src/embeddings.py` |
+| 2 | [Lecture 2](../notebook/vietnamese/Lecture_2_Positional_Encoding_vi.ipynb) | Mã hóa vị trí Sin/Cos & Dropout | Mục 3.5, 5.4 | `src/embeddings.py` |
+| 3 | [Lecture 3](../notebook/vietnamese/Lecture_3_Scaled_Dot-Product_Attention_vi.ipynb) | Scaled Dot-Product Attention | Mục 3.2, 3.2.1 | `src/attention.py` |
+| 4 | [Lecture 4](../notebook/vietnamese/Lecture_4_Masking_in_Attention_vi.ipynb) | Padding Mask & Causal (Look-ahead) Mask | Mục 3.1, 3.2.3 | `src/attention.py` |
+| 5 | [Lecture 5](../notebook/vietnamese/Lecture_5_Multi-Head_Attention_vi.ipynb) | Multi-Head Attention (`split_heads`, `combine_heads`) | Mục 3.2.2 | `src/attention.py` |
+| 6 | [Lecture 6](../notebook/vietnamese/Lecture_6_Position-wise_Feed-Forward_Network_vi.ipynb) | Position-wise Feed-Forward Network | Mục 3.3 | `src/layers.py` |
+| 7 | [Lecture 7](../notebook/vietnamese/Lecture_7_Residual_Connection_Dropout_and_Layer_Normalization_vi.ipynb) | Residual Connection, Dropout & Layer Normalization (`Add & Norm`) | Mục 3.1, 5.4 | `src/layers.py` |
+| 8 | [Lecture 8](../notebook/vietnamese/Lecture_8_Combination_Encoder_Layer_and_Encoder_Stack_vi.ipynb) | Lắp ráp `EncoderLayer` & `Encoder` Stack ($N=6$) | Mục 3.1 | `src/layers.py`, `src/transformer.py` |
+| 9 | [Lecture 9](../notebook/vietnamese/Lecture_9_Combination_Decoder_Layer_and_Decoder_Stack_vi.ipynb) | Lắp ráp `DecoderLayer`, Cross-Attention & `Decoder` Stack ($N=6$) | Mục 3.1, 3.2.3 | `src/layers.py`, `src/transformer.py` |
+| 10 | [Lecture 10](../notebook/vietnamese/Lecture_10_Transformer_and_Training_via_Paper_vi.ipynb) | Ghép toàn bộ `Transformer`, Weight Sharing, Warmup LR, Label Smoothing & Demo | Mục 3.4, 5.3, 5.4 | `src/transformer.py`, `src/train_demo.py` |
 
 ---
 
@@ -186,10 +187,10 @@ pip install -r requirements.txt
 ```bash
 python src/train_demo.py
 ```
-Script sẽ huấn luyện một mô hình Transformer nhỏ trên bài toán **Copy Task** sử dụng Adam ($\beta_1=0.9, \beta_2=0.98, \epsilon=10^{-9}$), Noam warmup learning rate và Label Smoothing ($\epsilon_{ls}=0.1$), sau đó chạy `greedy_decode` để kiểm tra kết quả dự đoán.
+Script sẽ huấn luyện một mô hình Transformer nhỏ trên bài toán **Copy Task** sử dụng Adam ($`\beta_1 = 0.9, \beta_2 = 0.98, \epsilon = 10^{-9}`$), Noam warmup learning rate và Label Smoothing ($`\epsilon_{ls} = 0.1`$), sau đó chạy `greedy_decode` để kiểm tra kết quả dự đoán.
 
 ### 4. Học qua các Jupyter Notebooks
-Mở lần lượt các notebook trong thư mục [`notebook/`](../notebook/) bằng Jupyter hoặc VS Code (bắt đầu từ `Lecture_1_Embedding_and_Scaling.ipynb` đến `Lecture_10_Transformer_and_Training_via_Paper.ipynb`).
+Mở lần lượt các notebook tiếng Việt trong thư mục [`notebook/vietnamese/`](../notebook/vietnamese/) (hoặc bản tiếng Anh tại [`notebook/`](../notebook/)) bằng Jupyter hoặc VS Code, bắt đầu từ Lecture 1 đến Lecture 10.
 
 ---
 

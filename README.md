@@ -31,7 +31,7 @@ A clean, modular, beginner-to-intermediate PyTorch implementation of the **Trans
 
 ### Why Transformer?
 - **Massive Parallelization:** Unlike RNNs which process tokens sequentially in $O(n)$ steps, Self-Attention connects all positions in $O(1)$ sequential operations.
-- **Short Long-Range Dependency Paths:** The maximum path length between any two positions in a sequence is $O(1)$, making long-range dependencies much easier to learn than in RNNs ($O(n)$) or CNNs ($O(\log_k n)$).
+- **Short Long-Range Dependency Paths:** The maximum path length between any two positions in a sequence is $`O(1)`$, making long-range dependencies much easier to learn than in RNNs ($`O(n)`$) or CNNs ($`O(\log_k n)`$).
 - **Strong Empirical Results:** Achieved **28.4 BLEU** on WMT 2014 English-to-German and **41.8 BLEU** on WMT 2014 English-to-French at a fraction of the training cost of prior state-of-the-art models.
 
 The original PDF is included at [`paper/article.pdf`](paper/article.pdf), along with cropped figures in [`paper/figures/`](paper/figures/).
@@ -74,14 +74,14 @@ The original PDF is included at [`paper/article.pdf`](paper/article.pdf), along 
 
 | Hyperparameter | Base Value | Paper Section |
 | :--- | :---: | :--- |
-| Encoder / Decoder layers ($N$) | `6` | Section 3.1 |
-| Model dimension ($d_{\text{model}}$) | `512` | Section 3.1 |
-| Attention heads ($h$) | `8` | Section 3.2.2 |
-| Key / Value dimension ($d_k = d_v$) | `64` | Section 3.2.2 |
-| Feed-Forward inner dimension ($d_{ff}$) | `2048` | Section 3.3 |
-| Dropout rate ($P_{\text{drop}}$) | `0.1` | Section 5.4 |
-| Label smoothing ($\epsilon_{ls}$) | `0.1` | Section 5.4 |
-| Optimizer | Adam ($\beta_1 = 0.9, \beta_2 = 0.98, \epsilon = 10^{-9}$) | Section 5.3 |
+| Encoder / Decoder layers ($`N`$) | `6` | Section 3.1 |
+| Model dimension ($`d_{\text{model}}`$) | `512` | Section 3.1 |
+| Attention heads ($`h`$) | `8` | Section 3.2.2 |
+| Key / Value dimension ($`d_k = d_v`$) | `64` | Section 3.2.2 |
+| Feed-Forward inner dimension ($`d_{ff}`$) | `2048` | Section 3.3 |
+| Dropout rate ($`P_{\text{drop}}`$) | `0.1` | Section 5.4 |
+| Label smoothing ($`\epsilon_{ls}`$) | `0.1` | Section 5.4 |
+| Optimizer | Adam ($`\beta_1 = 0.9, \beta_2 = 0.98, \epsilon = 10^{-9}`$) | Section 5.3 |
 | Warmup steps | `4000` | Section 5.3 |
 
 ---
@@ -100,7 +100,8 @@ Attention-is-All-You-Need/
 │   ├── Lecture_7_Residual_Connection_Dropout_and_Layer_Normalization.ipynb
 │   ├── Lecture_8_Combination_Encoder_Layer_and_Encoder_Stack.ipynb
 │   ├── Lecture_9_Combination_Decoder_Layer_and_Decoder_Stack.ipynb
-│   └── Lecture_10_Transformer_and_Training_via_Paper.ipynb
+│   ├── Lecture_10_Transformer_and_Training_via_Paper.ipynb
+│   └── vietnamese/                                                # Vietnamese versions of the 10 lectures
 ├── paper/                                                         # Paper PDF and extracted figures
 │   ├── article.pdf
 │   └── figures/
@@ -186,7 +187,7 @@ pip install -r requirements.txt
 ```bash
 python src/train_demo.py
 ```
-This trains a compact Transformer on a synthetic **Copy Task** using Adam ($\beta_1=0.9, \beta_2=0.98, \epsilon=10^{-9}$), Noam warmup learning rate, and label smoothing ($\epsilon_{ls}=0.1$), then runs `greedy_decode` to verify the predicted sequence.
+This trains a compact Transformer on a synthetic **Copy Task** using Adam ($`\beta_1 = 0.9, \beta_2 = 0.98, \epsilon = 10^{-9}`$), Noam warmup learning rate, and label smoothing ($`\epsilon_{ls} = 0.1`$), then runs `greedy_decode` to verify the predicted sequence.
 
 ### 4. Follow the interactive notebooks
 Open any notebook in [`notebook/`](notebook/) with Jupyter or VS Code (starting from `Lecture_1_Embedding_and_Scaling.ipynb` through `Lecture_10_Transformer_and_Training_via_Paper.ipynb`).
